@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_integration_endpoint" model="ir.actions.act_window">
+        <field name="name">Endpoints</field>
+        <field name="res_model">integration.endpoint</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_integration_subscription" model="ir.actions.act_window">
+        <field name="name">Subscriptions</field>
+        <field name="res_model">integration.subscription</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_integration_root" name="Integration" sequence="45"
+        groups="event_webhook_connector.group_integration_user"/>
+    <menuitem id="menu_integration_log" name="Event Logs" parent="menu_integration_root"
+        action="action_integration_event_log" sequence="10"/>
+    <menuitem id="menu_integration_config" name="Configuration" parent="menu_integration_root" sequence="90"/>
+    <menuitem id="menu_integration_subscription" name="Subscriptions" parent="menu_integration_config"
+        action="action_integration_subscription" sequence="10"/>
+    <menuitem id="menu_integration_endpoint" name="Endpoints" parent="menu_integration_config"
+        action="action_integration_endpoint" sequence="20"/>
+</odoo>

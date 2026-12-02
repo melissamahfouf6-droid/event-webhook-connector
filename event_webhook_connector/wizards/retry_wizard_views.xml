@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_integration_event_retry_wizard" model="ir.ui.view">
+        <field name="name">integration.event.retry.wizard.form</field>
+        <field name="model">integration.event.retry.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Retry Now">
+                <p>Requeue the selected events. The integration worker delivers them. This window does not call the remote host.</p>
+                <field name="log_ids" readonly="1"/>
+                <footer>
+                    <button name="action_retry" type="object" string="Retry Now" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_integration_event_retry_wizard" model="ir.actions.act_window">
+        <field name="name">Retry Now</field>
+        <field name="res_model">integration.event.retry.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_integration_event_log"/>
+        <field name="binding_view_types">list</field>
+        <field name="group_ids" eval="[(4, ref('group_integration_manager'))]"/>
+    </record>
+</odoo>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="endpoint_example_outbound" model="integration.endpoint">
+        <field name="name">Example receiver</field>
+        <field name="active" eval="False"/>
+        <field name="direction">outbound</field>
+        <field name="url">https://example.invalid/hooks/odoo</field>
+        <field name="timeout">10</field>
+        <field name="max_attempts">5</field>
+    </record>
+    <record id="subscription_crm_stage" model="integration.subscription">
+        <field name="name">CRM lead stage changed</field>
+        <field name="active" eval="False"/>
+        <field name="endpoint_id" ref="endpoint_example_outbound"/>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="trigger">on_write</field>
+        <field name="event_code">crm.lead.stage_changed</field>
+    </record>
+    <record id="subscription_stock_done" model="integration.subscription">
+        <field name="name">Stock picking done</field>
+        <field name="active" eval="False"/>
+        <field name="endpoint_id" ref="endpoint_example_outbound"/>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="trigger">on_state</field>
+        <field name="event_code">stock.picking.done</field>
+    </record>
+</odoo>

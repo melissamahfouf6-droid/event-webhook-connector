@@ -1,0 +1,46 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+      POSTGRES_DB: postgres
+    volumes:
+      - webhook-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  odoo:
+    image: odoo:19.0
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8076:8069"
+    environment:
+      INTEGRATION_WEBHOOK_SECRET: ${INTEGRATION_WEBHOOK_SECRET:-}
+    volumes:
+      - ./odoo.conf:/etc/odoo/odoo.conf:ro
+      - ./:/mnt/extra-addons
+      - webhook-data:/var/lib/odoo
+    command: ["odoo", "-d", "webhook", "-i", "event_webhook_connector", "--without-demo=all"]
+
+  odoo-test:
+    image: odoo:19.0
+    profiles: ["test"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      INTEGRATION_WEBHOOK_SECRET: ${INTEGRATION_WEBHOOK_SECRET:-}
+    volumes:
+      - ./odoo.conf:/etc/odoo/odoo.conf:ro
+      - ./:/mnt/extra-addons
+    command: ["odoo", "-d", "webhook_test", "-i", "event_webhook_connector", "--test-enable", "--test-tags", "/event_webhook_connector", "--stop-after-init", "--without-demo=all", "--http-port=8077"]
+
+volumes:
+  webhook-db:
+  webhook-data:

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_integration_endpoint_list" model="ir.ui.view">
+        <field name="name">integration.endpoint.list</field>
+        <field name="model">integration.endpoint</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="direction"/>
+                <field name="url"/>
+                <field name="active"/>
+                <field name="secret_is_set"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_integration_endpoint_form" model="ir.ui.view">
+        <field name="name">integration.endpoint.form</field>
+        <field name="model">integration.endpoint</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_open_secret_wizard" type="object" string="Set signing secret"
+                        groups="event_webhook_connector.group_integration_manager"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Receiver name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="direction"/>
+                            <field name="url" invisible="direction == 'inbound'" required="direction != 'inbound'"/>
+                            <field name="active"/>
+                            <field name="secret_is_set"/>
+                        </group>
+                        <group>
+                            <field name="timeout"/>
+                            <field name="max_attempts"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>
